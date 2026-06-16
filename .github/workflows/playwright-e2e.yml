@@ -20,8 +20,8 @@ jobs:
         run: mkdir -p test-results && npm run lint:ci
       - name: Install Playwright browsers
         run: npm run e2e:install
-      - name: Start static server
-        run: python3 -m http.server 8000 &
+      - name: Start Node server (proxy + static)
+        run: npm run start:server & sleep 2
       - name: Run Playwright E2E
         run: npm run e2e
       - name: Upload test artifacts
