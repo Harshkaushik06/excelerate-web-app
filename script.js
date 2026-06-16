@@ -58,21 +58,9 @@ if (typeof document === 'undefined') {
     }
 
     function fetchApiData(query) {
-      const remoteUrl = `https://api.publicapis.org/entries?title=${encodeURIComponent(query)}`;
-
-      // Prefer a same-origin proxy when running locally to avoid CORS issues.
-      // If the page is served from localhost, request the local `/api/entries` proxy.
-      let endpoint = remoteUrl;
-      try {
-        if (
-          location &&
-          (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
-        ) {
-          endpoint = `/api/entries?title=${encodeURIComponent(query)}`;
-        }
-      } catch (e) {
-        // ignore (non-browser environment)
-      }
+      // Always use the same-origin proxy endpoint to avoid CORS issues in
+      // development and CI. The Node proxy (`server.js`) provides this route.
+      const endpoint = `/api/entries?title=${encodeURIComponent(query)}`;
 
       resultsContainer.innerHTML = '<p class="results-empty">Loading results...</p>';
 
