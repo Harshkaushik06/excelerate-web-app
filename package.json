@@ -5,6 +5,7 @@
   "main": "test-harness.js",
   "scripts": {
     "start": "python -m http.server 8000",
+    "start:server": "node server.js",
     "test-harness": "node test-harness.js",
     "test": "npm run test-harness",
     "lint": "eslint \"**/*.js\"",
@@ -16,6 +17,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "express": "^4.18.2",
     "jsdom": "^29.1.1"
   },
   "devDependencies": {

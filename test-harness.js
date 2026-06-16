@@ -14,7 +14,7 @@ const mockData = {
       Auth: '',
       HTTPS: true,
       Cors: 'no',
-      Link: 'https://cat-fact.herokuapp.com'
+      Link: 'https://cat-fact.herokuapp.com',
     },
     {
       API: 'Example API',
@@ -22,9 +22,9 @@ const mockData = {
       Auth: '',
       HTTPS: true,
       Cors: 'yes',
-      Link: 'https://example.com'
-    }
-  ]
+      Link: 'https://example.com',
+    },
+  ],
 };
 
 const dom = new JSDOM(html, {
@@ -38,12 +38,12 @@ const dom = new JSDOM(html, {
       return Promise.resolve({
         ok: true,
         status: 200,
-        json: async () => mockData
+        json: async () => mockData,
       });
     };
     // forward console to Node console
     window.console = console;
-  }
+  },
 });
 
 // Wait for the window 'load' so external scripts have run
@@ -81,7 +81,9 @@ dom.window.addEventListener('load', () => {
     }
     if (waited >= maxWait) {
       clearInterval(intervalId);
-      console.error('[test-harness] Timeout waiting for results. Container content:');
+      console.error(
+        '[test-harness] Timeout waiting for results. Container content:'
+      );
       console.error(results.innerHTML);
       process.exit(3);
     }
