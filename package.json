@@ -6,8 +6,10 @@
   "scripts": {
     "start": "python -m http.server 8000",
     "test-harness": "node test-harness.js",
+    "test": "npm run test-harness",
     "e2e": "npx playwright test tests/e2e.spec.js --reporter=dot --workers=1",
-    "e2e:install": "npx playwright install --with-deps"
+    "e2e:install": "npx playwright install --with-deps",
+    "ci:e2e": "npm run e2e:install && npm run e2e"
   },
   "license": "MIT",
   "dependencies": {
